@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Recruitment Workstation</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f1f5f9;color:#172033;font:15px Arial,sans-serif}
+header {background:#102039;color:white;padding:25px 5%}
+header h1 {margin:0 0 8px;font-size:25px}
+header p {margin:0;color:#a9bedb}
+main {max-width:1100px;margin:30px auto;padding:0 20px}
+.notice {background:#e0eaf7;padding:14px;border-radius:8px;margin-bottom:20px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card {background:white;border:1px solid #dce4ee;border-radius:12px;padding:24px;margin-bottom:20px}
+h2 {font-size:18px;margin-top:0}
+h3 {font-size:16px}
+label {display:block;margin:15px 0 8px;font-weight:bold}
+select {width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:6px;background:white}
+button {background:#2563eb;color:white;border:0;border-radius:8px;padding:14px 25px;font-size:15px;cursor:pointer}
+button:hover {background:#1d4ed8}
+.tag {display:inline-block;background:#e7eef8;padding:6px 10px;border-radius:6px;margin:4px}
+small {color:#64748b}
+li {padding:5px 0;line-height:1.5}
+footer {text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>AI Recruitment Workstation</h1>
+<p>Domain-Specific Intelligence | Concept Prototype v0.1</p>
+</header>
+<main>
+<div class="notice">
+Synthetic-data demonstration. No personal information, external API calls, or data transmission.
+</div>
+<div class="grid">
+<section class="card">
+<h2>01 / Job Requirements</h2>
+<label>Select a sample position</label>
+<select id="job" onchange="refresh()">
+<option value="0">E-commerce Manager</option>
+<option value="1">Finance Manager</option>
+<option value="2">Product Manager</option>
+</select>
+<div id="requirements"></div>
+</section>
+<section class="card">
+<h2>02 / Candidate Evidence</h2>
+<label>Select a fictional sample profile</label>
+<select id="candidate" onchange="refresh()">
+<option value="0">Sample Profile A</option>
+<option value="1">Sample Profile B</option>
+<option value="2">Sample Profile C</option>
+</select>
+<div id="profile"></div>
+</section>
+</div>
+<section class="card">
+<h2>03 / Requirements Review</h2>
+<p>Explore how structured job requirements can be compared with documented experience.</p>
+<button onclick="review()">Review Sample Evidence</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>04 / Planned Grok Integration</h2>
+<div class="tag">Contextual Reasoning</div>
+<div class="tag">Structured Extraction</div>
+<div class="tag">Evidence Traceability</div>
+<div class="tag">Human Review</div>
+<p>This offline prototype demonstrates the proposed workflow. Future development will explore Grok-assisted document extraction and contextual reasoning.</p>
+<small>Grok API integration is not implemented in this version.</small>
+</section>
+</main>
+<footer>AI Recruitment Workstation | Privacy-first concept demonstration</footer>
+<script>
+const jobs = [
+["Marketplace operations","Data analytics","Campaign management"],
+["Financial reporting","Budget planning","Internal controls"],
+["Product planning","Market research","Cross-functional coordination"]
+];
+const profiles = [
+["Marketplace operations","Data analytics","Market research"],
+["Financial reporting","Budget planning","Data analytics"],
+["Product planning","Market research","Cross-functional coordination"]
+];
+function renderList(items) {
+return "<ul>"+items.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+}
+function refresh() {
+const j=Number(document.getElementById("job").value);
+const c=Number(document.getElementById("candidate").value);
+document.getElementById("requirements").innerHTML=renderList(jobs[j]);
+document.getElementById("profile").innerHTML=renderList(profiles[c]);
+document.getElementById("result").innerHTML="";
+}
+function review() {
+const j=Number(document.getElementById("job").value);
+const c=Number(document.getElementById("candidate").value);
+const documented=jobs[j].filter(x=>profiles[c].includes(x));
+const unverified=jobs[j].filter(x=>!profiles[c].includes(x));
+document.getElementById("result").innerHTML=
+"<hr><h3>Documented requirements</h3>"+
+renderList(documented.length?documented:["No matching evidence in this sample."])+
+"<h3>Requirements needing verification</h3>"+
+renderList(unverified.length?unverified:["None in this simplified sample."])+
+"<p><small>Illustrative rule-based comparison only. No AI-generated hiring decision, candidate ranking, or suitability score.</small></p>";
+}
+refresh();
+</script>
+</body>
+</html>
